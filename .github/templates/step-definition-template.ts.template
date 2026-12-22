@@ -1,0 +1,29 @@
+import { expect } from '@playwright/test';
+import { createBdd } from 'playwright-bdd';
+import { UI_ASSERTION_TIMEOUT_MS } from '../constants/uiConstants';
+import { BasePage } from '../pageObjects/base';
+import { logStep, verifyWithLog } from '../helpers/commonFunctions';
+
+const { Then } = createBdd();
+
+Then('I see a heading named {string}', async ({ page, $testInfo }, name: string) => {
+  await logStep($testInfo, 'I see a heading named', name);
+  const heading = new BasePage(page).getHeading(name);
+
+  await verifyWithLog(
+    $testInfo,
+    'heading visibility',
+    `"${name}" visible`,
+    async () => {
+      const count = await heading.count();
+      if (count === 0) {
+        return 'not found';
+      }
+
+      return (await heading.first().isVisible()) ? 'visible' : 'not visible';
+    },
+    async () => {
+      await expect(heading).toBeVisible({ timeout: UI_ASSERTION_TIMEOUT_MS });
+    }
+  );
+});

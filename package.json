@@ -1,0 +1,25 @@
+{
+  "name": "playwright",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node testResults/reportGeneration/run-tests.js",
+    "test:debug": "node testResults/reportGeneration/run-tests.js --debug",
+    "test:chromium": "node testResults/reportGeneration/run-tests.js --project=chromium",
+    "test:chromium:headed": "node testResults/reportGeneration/run-tests.js --project=chromium --headed",
+    "test:chromium:debug": "node testResults/reportGeneration/run-tests.js --project=chromium --debug",
+    "bdd:generate": "node testResults/reportGeneration/run-tests.js --generate-only",
+    "docs:framework": "python3 testResults/reportGeneration/generate-framework-structure.py",
+    "report": "node testResults/reportGeneration/show-report.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "playwright-bdd": "^10.0.0"
+  }
+}
