@@ -244,7 +244,7 @@ def make_framework_diagram() -> Drawing:
     ci_y = 5
     ci_height = 42
     ci_steps = [
-        ("Workflow", "push / pull_request"),
+        ("Workflow", "push / PR + monthly 1st"),
         ("Runner", "Ubuntu + Node LTS"),
         ("Install", "npm ci + browsers"),
         ("Test", "xvfb-run npm test"),
@@ -489,8 +489,9 @@ def main() -> None:
         Paragraph("CI/CD: GitHub Actions", heading_style),
         Paragraph(
             "The workflow in .github/workflows/playwright.yml runs on pushes "
-            "and pull requests targeting main or master. It uses ubuntu-latest "
-            "with a 60-minute job timeout.",
+            "and pull requests targeting main or master, and on the first day "
+            "of every month at 00:00 UTC. It uses ubuntu-latest with a 60-minute "
+            "job timeout.",
             body_style,
         ),
         Preformatted(
